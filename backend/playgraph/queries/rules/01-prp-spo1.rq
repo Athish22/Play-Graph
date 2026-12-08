@@ -1,0 +1,8 @@
+# OWL 2 RL prp-spo1: a statement with a sub-property also holds for its super-property.
+#   fc:completed rdfs:subPropertyOf fc:engagedWith  =>  user fc:engagedWith game
+#   fc:hasGenre  rdfs:subPropertyOf fc:hasConcept   =>  game fc:hasConcept genre
+CONSTRUCT { ?s ?super ?o }
+WHERE {
+  ?sub rdfs:subPropertyOf ?super .
+  ?s ?sub ?o .
+}

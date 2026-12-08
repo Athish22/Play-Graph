@@ -1,0 +1,6 @@
+# OWL 2 RL prp-symp: symmetric properties (skos:related, skos:exactMatch).
+CONSTRUCT { ?o ?p ?s }
+WHERE {
+  ?p a owl:SymmetricProperty .
+  ?s ?p ?o .
+}

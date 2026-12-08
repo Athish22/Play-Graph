@@ -1,0 +1,5 @@
+# Anyone with at least one positive interaction is an experienced user.
+CONSTRUCT { ?user a core:ExperiencedUser }
+WHERE {
+  ?user core:positive ?item .
+}

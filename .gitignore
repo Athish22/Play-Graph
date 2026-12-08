@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+node_modules/
+dist/
+backend/data/events.ttl
+backend/workspaces/
+backend/data/events.nt
+*.events.nt
+.env
+.env.*

@@ -1,0 +1,64 @@
+@prefix c:       <https://playgraph.dev/concept/> .
+@prefix country: <https://playgraph.dev/country/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix wd:      <http://www.wikidata.org/entity/> .
+
+# ---------------------------------------------------------------------------
+# Links from our own concepts to Wikidata. Every QID below was looked up
+# on query.wikidata.org; scripts/enrich_wikidata.py checks them again and
+# caches labels and Wikidata's own hierarchy into wikidata_cache.ttl.
+# exactMatch = same concept, closeMatch = close enough to reuse labels/links.
+# ---------------------------------------------------------------------------
+
+# Genres
+c:Casual       skos:exactMatch wd:Q1050023 .   # casual game
+c:Puzzle       skos:exactMatch wd:Q54767 .     # puzzle video game
+c:Match3       skos:exactMatch wd:Q7802107 .   # tile-matching video game
+c:HiddenObject skos:exactMatch wd:Q25377002 .  # hidden object game
+c:Word         skos:closeMatch wd:Q15220419 .  # word game
+c:Trivia       skos:exactMatch wd:Q11298493 .  # quiz video game
+c:Solitaire    skos:closeMatch wd:Q2056928 .   # solitaire (card game genre)
+c:BoardGame    skos:closeMatch wd:Q131436 .    # board game
+c:Platformer   skos:exactMatch wd:Q828322 .    # platform game
+c:Simulation   skos:exactMatch wd:Q1610017 .   # simulation video game
+c:Tycoon       skos:exactMatch wd:Q1198141 .   # business simulation game
+c:Idle         skos:exactMatch wd:Q18351283 .  # incremental game
+c:Farming      skos:exactMatch wd:Q111149309 . # farming simulation game
+c:LifeSim      skos:exactMatch wd:Q1199309 .   # life simulation game
+c:Strategy     skos:exactMatch wd:Q472055 .    # strategy video game
+c:FourX        skos:exactMatch wd:Q603555 .    # 4X
+c:RTS          skos:exactMatch wd:Q208189 .    # real-time strategy
+c:TowerDefense skos:exactMatch wd:Q1137896 .   # tower defense
+c:CityBuilder  skos:exactMatch wd:Q588289 .    # city-building game
+c:CCG          skos:closeMatch wd:Q734698 .    # collectible card game
+c:RPG          skos:exactMatch wd:Q744038 .    # role-playing video game
+c:ActionRPG    skos:exactMatch wd:Q1422746 .   # action role-playing game
+c:GachaRPG     skos:closeMatch wd:Q48835388 .  # gacha game
+c:Action       skos:exactMatch wd:Q270948 .    # action game
+c:Shooter      skos:exactMatch wd:Q4282636 .   # shooter game
+c:BattleRoyale skos:exactMatch wd:Q30607131 .  # battle royale game
+c:FPS          skos:exactMatch wd:Q185029 .    # first-person shooter
+c:Survival     skos:exactMatch wd:Q21030988 .  # survival game
+c:MOBA         skos:exactMatch wd:Q1189206 .   # multiplayer online battle arena
+c:Casino       skos:closeMatch wd:Q3742351 .   # casino game
+c:Slots        skos:closeMatch wd:Q33972 .     # slot machine
+c:Bingo        skos:closeMatch wd:Q878160 .    # bingo
+c:Sports       skos:exactMatch wd:Q868217 .    # sports video game
+c:Racing       skos:exactMatch wd:Q860750 .    # racing video game
+
+# Mechanics and themes
+c:LootBoxes    skos:closeMatch wd:Q39086874 .  # loot box
+c:Fantasy      skos:closeMatch wd:Q132311 .    # fantasy
+c:Medieval     skos:closeMatch wd:Q3332709 .   # medieval fantasy
+c:SciFi        skos:closeMatch wd:Q24925 .     # science fiction
+
+# Countries
+country:US skos:exactMatch wd:Q30 .
+country:GB skos:exactMatch wd:Q145 .
+country:DE skos:exactMatch wd:Q183 .
+country:AT skos:exactMatch wd:Q40 .
+country:CH skos:exactMatch wd:Q39 .
+country:FR skos:exactMatch wd:Q142 .
+country:CA skos:exactMatch wd:Q16 .
+country:AU skos:exactMatch wd:Q408 .
+country:NL skos:exactMatch wd:Q55 .

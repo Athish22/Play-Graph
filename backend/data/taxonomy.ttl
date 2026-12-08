@@ -1,0 +1,210 @@
+@prefix c:    <https://playgraph.dev/concept/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ---------------------------------------------------------------------------
+# SKOS taxonomy of genres, mechanics and themes.
+# skos:broader builds the hierarchy (Match-3 -> Puzzle -> Casual);
+# skos:related links neighbours across branches (Idle <-> Tycoon).
+# Only one direction of each link is stated; the reasoner adds the rest.
+# ---------------------------------------------------------------------------
+
+c:Genres    a skos:ConceptScheme ; skos:prefLabel "Genres"@en , "Genres"@de .
+c:Mechanics a skos:ConceptScheme ; skos:prefLabel "Mechanics"@en , "Spielmechaniken"@de .
+c:Themes    a skos:ConceptScheme ; skos:prefLabel "Themes"@en , "Themen"@de .
+
+# ============================ GENRES ========================================
+
+# --- top-level ---
+c:Casual     a skos:Concept ; skos:inScheme c:Genres ; skos:topConceptOf c:Genres ;
+    skos:prefLabel "Casual"@en , "Gelegenheitsspiel"@de .
+c:Midcore    a skos:Concept ; skos:inScheme c:Genres ; skos:topConceptOf c:Genres ;
+    skos:prefLabel "Midcore"@en , "Midcore"@de .
+c:Hardcore   a skos:Concept ; skos:inScheme c:Genres ; skos:topConceptOf c:Genres ;
+    skos:prefLabel "Hardcore"@en , "Hardcore"@de .
+c:Casino     a skos:Concept ; skos:inScheme c:Genres ; skos:topConceptOf c:Genres ;
+    skos:prefLabel "Casino"@en , "Casino"@de .
+c:SportsRacing a skos:Concept ; skos:inScheme c:Genres ; skos:topConceptOf c:Genres ;
+    skos:prefLabel "Sports & Racing"@en , "Sport & Rennen"@de .
+
+# --- Casual branch ---
+c:Puzzle     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casual ;
+    skos:prefLabel "Puzzle"@en , "Puzzle"@de .
+c:Match3     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Puzzle ;
+    skos:prefLabel "Match-3"@en , "Match-3"@de .
+c:Merge      a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Puzzle ;
+    skos:prefLabel "Merge"@en , "Merge"@de .
+c:HiddenObject a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Puzzle ;
+    skos:prefLabel "Hidden Object"@en , "Wimmelbild"@de .
+c:Word       a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Puzzle ;
+    skos:prefLabel "Word"@en , "Wortspiel"@de .
+c:Trivia     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Puzzle ;
+    skos:prefLabel "Trivia & Quiz"@en , "Quiz"@de .
+
+c:CardBoard  a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casual ;
+    skos:prefLabel "Card & Board"@en , "Karten & Brett"@de .
+c:Solitaire  a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:CardBoard ;
+    skos:prefLabel "Solitaire"@en , "Patience"@de .
+c:BoardGame  a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:CardBoard ;
+    skos:prefLabel "Board Game"@en , "Brettspiel"@de .
+
+c:Arcade     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casual ;
+    skos:prefLabel "Arcade"@en , "Arcade"@de .
+c:Runner     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Arcade ;
+    skos:prefLabel "Endless Runner"@en , "Endlos-Runner"@de .
+c:Platformer a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Arcade ;
+    skos:prefLabel "Platformer"@en , "Jump ’n’ Run"@de .
+
+c:Simulation a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casual ;
+    skos:prefLabel "Simulation"@en , "Simulation"@de .
+c:Tycoon     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Simulation ;
+    skos:prefLabel "Tycoon"@en , "Wirtschaftssimulation"@de .
+c:Idle       a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Simulation ;
+    skos:prefLabel "Idle"@en , "Idle"@de .
+c:Farming    a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Simulation ;
+    skos:prefLabel "Farming"@en , "Farmsimulation"@de .
+c:LifeSim    a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Simulation ;
+    skos:prefLabel "Life Sim"@en , "Lebenssimulation"@de .
+
+# --- Midcore branch ---
+c:Strategy   a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Midcore ;
+    skos:prefLabel "Strategy"@en , "Strategie"@de .
+c:FourX      a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Strategy ;
+    skos:prefLabel "4X"@en , "4X"@de .
+c:RTS        a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Strategy ;
+    skos:prefLabel "Real-Time Strategy"@en , "Echtzeitstrategie"@de .
+c:TowerDefense a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Strategy ;
+    skos:prefLabel "Tower Defense"@en , "Tower Defense"@de .
+c:CityBuilder a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Strategy ;
+    skos:prefLabel "City Builder"@en , "Städtebau"@de .
+c:CCG        a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Strategy ;
+    skos:prefLabel "Collectible Card Game"@en , "Sammelkartenspiel"@de .
+
+c:RPG        a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Midcore ;
+    skos:prefLabel "RPG"@en , "Rollenspiel"@de .
+c:ActionRPG  a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:RPG ;
+    skos:prefLabel "Action RPG"@en , "Action-Rollenspiel"@de .
+c:GachaRPG   a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:RPG ;
+    skos:prefLabel "Gacha RPG"@en , "Gacha-Rollenspiel"@de .
+
+# --- Hardcore branch ---
+c:Action     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Hardcore ;
+    skos:prefLabel "Action"@en , "Action"@de .
+c:Shooter    a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Action ;
+    skos:prefLabel "Shooter"@en , "Shooter"@de .
+c:BattleRoyale a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Shooter ;
+    skos:prefLabel "Battle Royale"@en , "Battle Royale"@de .
+c:FPS        a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Shooter ;
+    skos:prefLabel "First-Person Shooter"@en , "Ego-Shooter"@de .
+c:Survival   a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Action ;
+    skos:prefLabel "Survival"@en , "Survival"@de .
+c:MOBA       a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Action ;
+    skos:prefLabel "MOBA"@en , "MOBA"@de .
+
+# --- Casino branch ---
+c:Slots      a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casino ;
+    skos:prefLabel "Slots"@en , "Spielautomaten"@de .
+c:Bingo      a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casino ;
+    skos:prefLabel "Bingo"@en , "Bingo"@de .
+c:Poker      a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:Casino ;
+    skos:prefLabel "Poker"@en , "Poker"@de .
+
+# --- Sports & Racing branch ---
+c:Sports     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:SportsRacing ;
+    skos:prefLabel "Sports"@en , "Sport"@de .
+c:Racing     a skos:Concept ; skos:inScheme c:Genres ; skos:broader c:SportsRacing ;
+    skos:prefLabel "Racing"@en , "Rennspiel"@de .
+
+# --- cross-branch neighbours ---
+c:CardBoard  skos:related c:Casino .
+c:Poker      skos:related c:CardBoard .
+c:Solitaire  skos:related c:Puzzle .
+c:Idle       skos:related c:Tycoon .
+c:CityBuilder skos:related c:Tycoon .
+c:Farming    skos:related c:Merge .
+c:Trivia     skos:related c:Word .
+c:CCG        skos:related c:CardBoard .
+c:GachaRPG   skos:related c:CCG .
+c:MOBA       skos:related c:ActionRPG .
+c:TowerDefense skos:related c:RTS .
+c:Runner     skos:related c:Racing .
+
+# ============================ MECHANICS =====================================
+
+c:Progression a skos:Concept ; skos:inScheme c:Mechanics ; skos:topConceptOf c:Mechanics ;
+    skos:prefLabel "Progression"@en , "Fortschritt"@de .
+c:LevelProgression a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Progression ;
+    skos:prefLabel "Level Progression"@en , "Levelaufstieg"@de .
+c:BaseBuilding a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Progression ;
+    skos:prefLabel "Base Building"@en , "Basisbau"@de .
+c:Collection a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Progression ;
+    skos:prefLabel "Collection"@en , "Sammeln"@de .
+c:IdleProgress a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Progression ;
+    skos:prefLabel "Offline Progress"@en , "Offline-Fortschritt"@de .
+
+c:Competitive a skos:Concept ; skos:inScheme c:Mechanics ; skos:topConceptOf c:Mechanics ;
+    skos:prefLabel "Competitive"@en , "Wettbewerb"@de .
+c:PvP        a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Competitive ;
+    skos:prefLabel "PvP"@en , "PvP"@de .
+c:Leaderboards a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Competitive ;
+    skos:prefLabel "Leaderboards"@en , "Bestenlisten"@de .
+c:Tournaments a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Competitive ;
+    skos:prefLabel "Tournaments"@en , "Turniere"@de .
+
+c:Social     a skos:Concept ; skos:inScheme c:Mechanics ; skos:topConceptOf c:Mechanics ;
+    skos:prefLabel "Social"@en , "Sozial"@de .
+c:Guilds     a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Social ;
+    skos:prefLabel "Guilds & Clans"@en , "Gilden & Clans"@de .
+c:Coop       a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Social ;
+    skos:prefLabel "Co-op"@en , "Koop"@de .
+
+c:Chance     a skos:Concept ; skos:inScheme c:Mechanics ; skos:topConceptOf c:Mechanics ;
+    skos:prefLabel "Chance"@en , "Zufall"@de .
+c:LootBoxes  a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Chance ;
+    skos:prefLabel "Loot & Gacha Pulls"@en , "Lootboxen"@de .
+c:Spins      a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Chance ;
+    skos:prefLabel "Spins & Jackpots"@en , "Drehs & Jackpots"@de .
+
+c:Narrative  a skos:Concept ; skos:inScheme c:Mechanics ; skos:topConceptOf c:Mechanics ;
+    skos:prefLabel "Story"@en , "Geschichte"@de .
+c:Decorating a skos:Concept ; skos:inScheme c:Mechanics ; skos:broader c:Narrative ;
+    skos:prefLabel "Decorating"@en , "Einrichten"@de .
+
+c:Collection skos:related c:LootBoxes .
+c:Spins      skos:related c:LootBoxes .
+
+# ============================ THEMES ========================================
+
+c:Fantasy    a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Fantasy"@en , "Fantasy"@de .
+c:Medieval   a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:Fantasy ;
+    skos:prefLabel "Medieval"@en , "Mittelalter"@de .
+c:Mythology  a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:Fantasy ;
+    skos:prefLabel "Mythology"@en , "Mythologie"@de .
+c:SciFi      a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Sci-Fi"@en , "Science-Fiction"@de .
+c:Space      a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:SciFi ;
+    skos:prefLabel "Space"@en , "Weltraum"@de .
+c:Military   a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Military"@en , "Militär"@de .
+c:Cozy       a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Cozy"@en , "Gemütlich"@de .
+c:HomeGarden a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:Cozy ;
+    skos:prefLabel "Home & Garden"@en , "Haus & Garten"@de .
+c:Food       a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:Cozy ;
+    skos:prefLabel "Food"@en , "Essen"@de .
+c:Animals    a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:Cozy ;
+    skos:prefLabel "Animals"@en , "Tiere"@de .
+c:Vegas      a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Vegas"@en , "Vegas"@de .
+c:Mystery    a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Mystery"@en , "Krimi"@de .
+c:SportsTheme a skos:Concept ; skos:inScheme c:Themes ; skos:topConceptOf c:Themes ;
+    skos:prefLabel "Sports"@en , "Sport"@de .
+c:Cars       a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:SportsTheme ;
+    skos:prefLabel "Cars"@en , "Autos"@de .
+c:Football   a skos:Concept ; skos:inScheme c:Themes ; skos:broader c:SportsTheme ;
+    skos:prefLabel "Football"@en , "Fußball"@de .
+
+c:Medieval skos:related c:Military .
+c:Mystery  skos:related c:HiddenObject .

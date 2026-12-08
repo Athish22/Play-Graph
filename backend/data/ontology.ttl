@@ -1,0 +1,112 @@
+@prefix fc:   <https://playgraph.dev/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# PlayGraph ontology: users, games, offers on a rewarded offerwall.
+# Small on purpose: every axiom here is something the reasoner actually uses.
+# ---------------------------------------------------------------------------
+
+<https://playgraph.dev/ontology> a owl:Ontology ;
+    rdfs:label "PlayGraph offerwall ontology"@en ;
+    rdfs:comment "Knowledge graph for recommending game offers to users, no machine learning."@en .
+
+# --- Classes ---------------------------------------------------------------
+
+fc:User      a owl:Class ; rdfs:label "User"@en , "Nutzer"@de .
+fc:Game      a owl:Class ; rdfs:label "Game"@en , "Spiel"@de .
+fc:Offer     a owl:Class ; rdfs:label "Offer"@en , "Angebot"@de .
+fc:Milestone a owl:Class ; rdfs:label "Milestone"@en , "Meilenstein"@de .
+fc:Platform  a owl:Class ; rdfs:label "Platform"@en , "Plattform"@de .
+fc:Country   a owl:Class ; rdfs:label "Country"@en , "Land"@de .
+fc:Difficulty a owl:Class ; rdfs:label "Difficulty"@en , "Schwierigkeit"@de .
+
+# Users who have finished at least one offer. Inferred by a rule, never asserted.
+fc:ExperiencedPlayer a owl:Class ; rdfs:subClassOf fc:User ;
+    rdfs:label "Experienced player"@en , "Erfahrener Spieler"@de .
+
+# --- Game description (values are SKOS concepts from taxonomy.ttl) ---------
+
+fc:hasConcept a owl:ObjectProperty ;
+    rdfs:label "has concept"@en ;
+    rdfs:comment "Any genre, mechanic or theme of a game."@en ;
+    rdfs:domain fc:Game ; rdfs:range skos:Concept .
+
+fc:hasGenre    a owl:ObjectProperty ; rdfs:subPropertyOf fc:hasConcept ; rdfs:label "has genre"@en .
+fc:hasMechanic a owl:ObjectProperty ; rdfs:subPropertyOf fc:hasConcept ; rdfs:label "has mechanic"@en .
+fc:hasTheme    a owl:ObjectProperty ; rdfs:subPropertyOf fc:hasConcept ; rdfs:label "has theme"@en .
+
+fc:onPlatform  a owl:ObjectProperty ; rdfs:domain fc:Game ; rdfs:range fc:Platform ; rdfs:label "on platform"@en .
+fc:availableIn a owl:ObjectProperty ; rdfs:domain fc:Game ; rdfs:range fc:Country ;  rdfs:label "available in"@en .
+fc:difficulty  a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain fc:Game ; rdfs:range fc:Difficulty .
+fc:sessionMinutes a owl:DatatypeProperty ; rdfs:domain fc:Game ; rdfs:range xsd:integer ;
+    rdfs:label "typical session length (minutes)"@en .
+fc:tagline     a owl:DatatypeProperty ; rdfs:domain fc:Game ; rdfs:range xsd:string .
+
+# --- Offers ------------------------------------------------------------------
+
+fc:hasOffer  a owl:ObjectProperty ; rdfs:domain fc:Game ; rdfs:range fc:Offer .
+fc:offerFor  a owl:ObjectProperty ; owl:inverseOf fc:hasOffer .
+fc:payout    a owl:DatatypeProperty ; rdfs:domain fc:Offer ; rdfs:range xsd:integer ;
+    rdfs:comment "Total reward in coins (1000 coins = 1 USD)."@en .
+fc:hasMilestone a owl:ObjectProperty ; rdfs:domain fc:Offer ; rdfs:range fc:Milestone .
+fc:task      a owl:DatatypeProperty ; rdfs:domain fc:Milestone ; rdfs:range xsd:string .
+fc:coins     a owl:DatatypeProperty ; rdfs:domain fc:Milestone ; rdfs:range xsd:integer .
+fc:withinDays a owl:DatatypeProperty ; rdfs:domain fc:Milestone ; rdfs:range xsd:integer .
+
+# --- Users ---------------------------------------------------------------------
+
+fc:usesPlatform a owl:ObjectProperty ; rdfs:domain fc:User ; rdfs:range fc:Platform .
+fc:livesIn      a owl:ObjectProperty ; rdfs:domain fc:User ; rdfs:range fc:Country .
+
+fc:interestedIn a owl:ObjectProperty ;
+    rdfs:label "interested in"@en ;
+    rdfs:comment "Interest the user picked themselves (onboarding)."@en ;
+    rdfs:domain fc:User ; rdfs:range skos:Concept .
+
+fc:inferredInterest a owl:ObjectProperty ;
+    rdfs:label "inferred interest"@en ;
+    rdfs:comment "Interest derived from games the user completed (rule R3)."@en ;
+    rdfs:domain fc:User ; rdfs:range skos:Concept .
+
+# Engagement: completed and dismissed are both kinds of engagement.
+fc:engagedWith a owl:ObjectProperty ; rdfs:domain fc:User ; rdfs:range fc:Game .
+fc:completed   a owl:ObjectProperty ; rdfs:subPropertyOf fc:engagedWith ;
+    rdfs:label "completed"@en , "abgeschlossen"@de .
+fc:dismissed   a owl:ObjectProperty ; rdfs:subPropertyOf fc:engagedWith ;
+    rdfs:label "dismissed"@en , "abgelehnt"@de .
+fc:completedBy a owl:ObjectProperty ; owl:inverseOf fc:completed .
+
+# --- SKOS axioms the reasoner needs (from the SKOS reference) ------------------
+
+skos:broader  rdfs:subPropertyOf skos:broaderTransitive .
+skos:broaderTransitive a owl:TransitiveProperty .
+skos:narrower owl:inverseOf skos:broader .
+skos:narrowerTransitive owl:inverseOf skos:broaderTransitive .
+skos:related  a owl:SymmetricProperty .
+skos:exactMatch a owl:SymmetricProperty .
+
+# --- Controlled individuals -------------------------------------------------
+
+fc:iOS     a fc:Platform ; rdfs:label "iOS" .
+fc:Android a fc:Platform ; rdfs:label "Android" .
+fc:PC      a fc:Platform ; rdfs:label "PC" .
+
+fc:Easy   a fc:Difficulty ; rdfs:label "Easy"@en , "Leicht"@de .
+fc:Medium a fc:Difficulty ; rdfs:label "Medium"@en , "Mittel"@de .
+fc:Hard   a fc:Difficulty ; rdfs:label "Hard"@en , "Schwer"@de .
+
+@prefix country: <https://playgraph.dev/country/> .
+
+country:US a fc:Country ; rdfs:label "United States"@en , "Vereinigte Staaten"@de .
+country:GB a fc:Country ; rdfs:label "United Kingdom"@en , "Vereinigtes Königreich"@de .
+country:DE a fc:Country ; rdfs:label "Germany"@en , "Deutschland"@de .
+country:AT a fc:Country ; rdfs:label "Austria"@en , "Österreich"@de .
+country:CH a fc:Country ; rdfs:label "Switzerland"@en , "Schweiz"@de .
+country:FR a fc:Country ; rdfs:label "France"@en , "Frankreich"@de .
+country:CA a fc:Country ; rdfs:label "Canada"@en , "Kanada"@de .
+country:AU a fc:Country ; rdfs:label "Australia"@en , "Australien"@de .
+country:NL a fc:Country ; rdfs:label "Netherlands"@en , "Niederlande"@de .

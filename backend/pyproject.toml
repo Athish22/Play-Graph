@@ -1,0 +1,24 @@
+[project]
+name = "playgraph"
+version = "0.1.0"
+description = "Domain-free knowledge-graph recommendations: bring any RDF or CSV knowledge base (RDF, SKOS, SPARQL rules, Wikidata)"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=2.17",
+  "openai>=1.40",
+  "numpy>=2.0",
+  "rdflib>=7.0",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "owlrl>=6.0"]
+
+[tool.setuptools]
+packages = ["playgraph"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: compares against the full owlrl closure (~10 s)"]

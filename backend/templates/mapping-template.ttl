@@ -1,0 +1,39 @@
+# PlayGraph mapping template. Upload this file together with your RDF data.
+# Replace ex: with your own namespace and property names, delete what you don't need.
+@prefix core: <https://playgraph.dev/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:   <https://example.org/schema#> .
+
+# 1. What gets recommended, and to whom (classes in your data).
+ex:Course  rdfs:subClassOf core:Item .
+ex:Learner rdfs:subClassOf core:User .
+
+# 2. Item -> concept properties. Concepts become SKOS concepts; skos:broader and
+#    skos:related between them make matches smarter. At least one is required.
+ex:topic  rdfs:subPropertyOf core:feature ; rdfs:label "topic" ;
+    core:weight 1.0 ; core:infersInterest true ; core:family true ; core:order 1 .
+ex:format rdfs:subPropertyOf core:feature ; rdfs:label "format" ;
+    core:weight 0.6 ; core:infersInterest false ; core:order 2 .
+
+# 3. User -> concept (stated interests) and user -> item (interactions). Optional.
+ex:interestedIn rdfs:subPropertyOf core:interestedIn .
+ex:completed    rdfs:subPropertyOf core:positive .
+ex:dropped      rdfs:subPropertyOf core:negative .
+
+# 4. Settings. Everything here is optional.
+<https://example.org/mapping> a core:Mapping ;
+    rdfs:label "Online courses" ;
+    rdfs:comment "What this knowledge base is about, in one sentence." ;
+    core:itemNoun "course" ; core:itemNounPlural "courses" ;
+    core:userNoun "learner" ; core:userNounPlural "learners" ;
+    core:positiveVerb "completed" ; core:negativeVerb "dropped" ;
+    core:positiveAction "Mark as completed" ; core:negativeAction "Not for me" ;
+    core:descriptionPath "ex:summary" ;
+    # a number that nudges the ranking (log-scaled, 10% weight); a SPARQL property path
+    core:value [ rdfs:label "rating" ; core:path "ex:rating" ; core:higherIsBetter true ] ;
+    # hard rules: a user only sees items that share a value with them
+    core:eligibility [ rdfs:label "language" ; core:userProperty ex:speaks ; core:itemProperty ex:taughtIn ] ;
+    # extra facts shown on each item card (SPARQL property paths)
+    core:display [ rdfs:label "level" ; core:path "ex:level" ; core:order 1 ] ;
+    # where users created in the UI get their URIs
+    core:newUserNamespace "https://example.org/learner/" .

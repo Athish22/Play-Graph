@@ -1,0 +1,8 @@
+# OWL 2 RL prp-inv1 / prp-inv2: inverse properties, both directions.
+#   fc:completedBy owl:inverseOf fc:completed  =>  game fc:completedBy user
+CONSTRUCT { ?o ?p2 ?s }
+WHERE {
+  { ?p1 owl:inverseOf ?p2 } UNION { ?p2 owl:inverseOf ?p1 }
+  ?s ?p1 ?o .
+  FILTER(isIRI(?o) || isBlank(?o))
+}

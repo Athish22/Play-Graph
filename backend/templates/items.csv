@@ -1,0 +1,11 @@
+id,label,description,feature:topic,feature:format@0.6,match:language,value:rating,attr:level
+py-basics,Python from zero,Variables to functions in two weeks.,python,video;quizzes,English;German,4.6,Beginner
+py-data,Data analysis with pandas,Clean and explore real data sets.,python;statistics,project-work,English,4.7,Intermediate
+ml-intro,Machine learning basics,Regression and classification without the maths fog.,machine-learning,video;project-work,English,4.4,Intermediate
+stats-101,Statistics for everyone,Means and tests you will actually use.,statistics,video;quizzes,English;German,4.2,Beginner
+js-start,JavaScript first steps,Make web pages respond.,javascript,video;quizzes,English,4.3,Beginner
+web-apps,Build a web app,From HTML to a deployed app.,web;javascript,project-work,English,4.8,Intermediate
+ux-basics,UX design basics,Research and prototypes.,ux,video;project-work,English;German,4.5,Beginner
+type-craft,Typography craft,Pick and pair typefaces.,typography,video,German,4.1,Beginner
+design-sys,Design systems,Tokens and components for teams.,ux;web,project-work,English,4.6,Advanced
+deep-learning,Deep learning,Neural networks hands on.,machine-learning;python,project-work,English,4.5,Advanced

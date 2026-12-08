@@ -1,0 +1,10 @@
+# Domain-free rule: a user who liked an item is interested in that item's concepts,
+# for every feature property the mapping marks with core:infersInterest true.
+# Only adds interests the user did not already state themselves.
+CONSTRUCT { ?user core:inferredInterest ?concept }
+WHERE {
+  ?p core:infersInterest true .
+  ?user core:positive ?item .
+  ?item ?p ?concept .
+  FILTER NOT EXISTS { ?user core:interestedIn ?concept }
+}

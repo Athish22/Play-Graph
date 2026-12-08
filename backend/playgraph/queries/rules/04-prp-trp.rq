@@ -1,0 +1,9 @@
+# OWL 2 RL prp-trp: transitive properties (skos:broaderTransitive).
+# Applied until nothing new appears, so Match-3 -> Puzzle -> Casual is reached.
+CONSTRUCT { ?x ?p ?z }
+WHERE {
+  ?p a owl:TransitiveProperty .
+  ?x ?p ?y .
+  ?y ?p ?z .
+  FILTER(?x != ?z)
+}

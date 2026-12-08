@@ -1,0 +1,6 @@
+# OWL 2 RL cax-sco: members of a subclass are members of the superclass.
+CONSTRUCT { ?x a ?super }
+WHERE {
+  ?sub rdfs:subClassOf ?super .
+  ?x a ?sub .
+}

@@ -1,0 +1,7 @@
+# OWL 2 RL prp-rng: the (resource) object of a property belongs to its range class.
+CONSTRUCT { ?o a ?class }
+WHERE {
+  ?p rdfs:range ?class .
+  ?s ?p ?o .
+  FILTER(isIRI(?o) || isBlank(?o))
+}

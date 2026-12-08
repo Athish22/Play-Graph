@@ -1,0 +1,6 @@
+# OWL 2 RL prp-dom: the subject of a property belongs to its domain class.
+CONSTRUCT { ?s a ?class }
+WHERE {
+  ?p rdfs:domain ?class .
+  ?s ?p ?o .
+}

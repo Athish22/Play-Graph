@@ -1,0 +1,4 @@
+# How many users liked each item (for normalising co-play counts).
+SELECT ?item (COUNT(DISTINCT ?user) AS ?users)
+WHERE { ?item a core:Item ; core:positiveBy ?user . }
+GROUP BY ?item

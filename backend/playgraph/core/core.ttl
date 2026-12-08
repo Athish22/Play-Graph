@@ -1,0 +1,59 @@
+@prefix core: <https://playgraph.dev/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------------
+# PlayGraph core ontology. The engine only ever reads these terms.
+# A knowledge base plugs in with a mapping: its own classes and properties are
+# declared sub-classes / sub-properties of the core ones, and the reasoner
+# (rule prp-spo1 and cax-sco) copies its facts into the core vocabulary.
+# Nothing about games, movies or courses is built in.
+# ---------------------------------------------------------------------------
+
+<https://playgraph.dev/core> a owl:Ontology ;
+    rdfs:label "PlayGraph core: items, users and concepts"@en .
+
+core:Item a owl:Class ; rdfs:label "Item"@en ;
+    rdfs:comment "Anything that can be recommended: a game, a movie, a course, a product."@en .
+core:User a owl:Class ; rdfs:label "User"@en .
+core:ExperiencedUser a owl:Class ; rdfs:subClassOf core:User ;
+    rdfs:label "Experienced user"@en ;
+    rdfs:comment "Inferred: has a positive interaction with at least one item."@en .
+core:Mapping a owl:Class ; rdfs:label "Mapping"@en ;
+    rdfs:comment "Settings for one knowledge base: nouns, value, eligibility and display."@en .
+
+core:feature a owl:ObjectProperty ; rdfs:label "feature"@en ;
+    rdfs:comment "Item to a SKOS concept that describes it (genre, topic, cuisine...)."@en ;
+    rdfs:domain core:Item ; rdfs:range skos:Concept .
+
+core:interestedIn a owl:ObjectProperty ; rdfs:label "interested in"@en ;
+    rdfs:comment "An interest the user stated themselves."@en ;
+    rdfs:domain core:User ; rdfs:range skos:Concept .
+
+core:inferredInterest a owl:ObjectProperty ; rdfs:label "inferred interest"@en ;
+    rdfs:comment "Derived by a rule from items the user interacted with positively."@en ;
+    rdfs:domain core:User ; rdfs:range skos:Concept .
+
+core:engagedWith a owl:ObjectProperty ; rdfs:label "engaged with"@en ;
+    rdfs:domain core:User ; rdfs:range core:Item .
+core:positive a owl:ObjectProperty ; rdfs:subPropertyOf core:engagedWith ; rdfs:label "liked"@en .
+core:negative a owl:ObjectProperty ; rdfs:subPropertyOf core:engagedWith ; rdfs:label "dismissed"@en .
+core:positiveBy a owl:ObjectProperty ; owl:inverseOf core:positive ; rdfs:label "liked by"@en .
+
+# --- annotation vocabulary used inside mappings --------------------------------
+core:weight a owl:AnnotationProperty ; rdfs:comment "Weight of a feature property (default 1.0)."@en .
+core:infersInterest a owl:AnnotationProperty ;
+    rdfs:comment "If true, liking an item makes its concepts for this property an inferred interest."@en .
+core:family a owl:AnnotationProperty ;
+    rdfs:comment "If true, this feature's top concept groups items for the diversity rerank."@en .
+core:order a owl:AnnotationProperty .
+
+# --- SKOS axioms the reasoner needs (from the SKOS reference) ------------------
+skos:broader  rdfs:subPropertyOf skos:broaderTransitive .
+skos:broaderTransitive a owl:TransitiveProperty .
+skos:narrower owl:inverseOf skos:broader .
+skos:narrowerTransitive owl:inverseOf skos:broaderTransitive .
+skos:related  a owl:SymmetricProperty .
+skos:exactMatch a owl:SymmetricProperty .

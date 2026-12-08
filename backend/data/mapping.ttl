@@ -1,0 +1,38 @@
+@prefix core: <https://playgraph.dev/core#> .
+@prefix fc:   <https://playgraph.dev/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ---------------------------------------------------------------------------
+# How the PlayGraph offerwall data plugs into the domain-free core.
+# Any other knowledge base needs one file like this (or a CSV upload, which
+# writes it for you). See docs/MAPPING.md.
+# ---------------------------------------------------------------------------
+
+fc:Game rdfs:subClassOf core:Item .
+fc:User rdfs:subClassOf core:User .
+
+fc:hasGenre    rdfs:subPropertyOf core:feature ; core:weight 1.0 ; core:infersInterest true ; core:family true ; core:order 1 .
+fc:hasMechanic rdfs:subPropertyOf core:feature ; core:weight 0.7 ; core:infersInterest false ; core:order 2 .
+fc:hasTheme    rdfs:subPropertyOf core:feature ; core:weight 0.7 ; core:infersInterest true ; core:order 3 .
+
+fc:interestedIn rdfs:subPropertyOf core:interestedIn .
+fc:completed    rdfs:subPropertyOf core:positive .
+fc:dismissed    rdfs:subPropertyOf core:negative .
+
+<https://playgraph.dev/mapping> a core:Mapping ;
+    rdfs:label "PlayGraph offerwall" ;
+    rdfs:comment "Fictional mobile and PC games on a rewarded offerwall, linked to Wikidata." ;
+    core:itemNoun "game" ; core:itemNounPlural "games" ;
+    core:userNoun "player" ; core:userNounPlural "players" ;
+    core:positiveVerb "finished" ; core:negativeVerb "passed on" ;
+    core:positiveAction "Mark as played" ; core:negativeAction "Not for me" ;
+    core:descriptionPath "fc:tagline" ;
+    core:value [ rdfs:label "coins" ; core:path "fc:hasOffer/fc:payout" ; core:higherIsBetter true ] ;
+    core:eligibility
+        [ rdfs:label "device" ; core:userProperty fc:usesPlatform ; core:itemProperty fc:onPlatform ] ,
+        [ rdfs:label "country" ; core:userProperty fc:livesIn ; core:itemProperty fc:availableIn ] ;
+    core:display
+        [ rdfs:label "difficulty" ; core:path "fc:difficulty" ; core:order 1 ] ,
+        [ rdfs:label "minutes per session" ; core:path "fc:sessionMinutes" ; core:order 2 ] ,
+        [ rdfs:label "milestones" ; core:path "fc:hasOffer/fc:hasMilestone/fc:task" ; core:order 3 ] ;
+    core:newUserNamespace "https://playgraph.dev/user/" .

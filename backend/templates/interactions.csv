@@ -1,0 +1,13 @@
+user,item,type
+ana,py-basics,positive
+ana,stats-101,positive
+ana,js-start,negative
+ben,js-start,positive
+ben,web-apps,positive
+dev,py-basics,positive
+dev,ml-intro,positive
+dev,py-data,positive
+eli,js-start,positive
+eli,ux-basics,positive
+cleo,ux-basics,positive
+fay,stats-101,positive

@@ -1,0 +1,13 @@
+# Two-hop walk through the graph ("people like you"):
+#   ?user -positive-> ?via <-positive- ?peer -positive-> ?candidate
+# For every item ?via the user liked, count the other users who liked both
+# ?via and ?candidate. Bind ?user before running.
+SELECT ?via ?candidate (COUNT(DISTINCT ?peer) AS ?shared)
+WHERE {
+  ?user core:positive ?via .
+  ?via  core:positiveBy ?peer .          # inverse property, inferred by rule prp-inv
+  FILTER(?peer != ?user)
+  ?peer core:positive ?candidate .
+  FILTER(?candidate != ?via)
+}
+GROUP BY ?via ?candidate
