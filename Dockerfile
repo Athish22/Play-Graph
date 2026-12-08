@@ -10,10 +10,12 @@ FROM python:3.12-slim
 RUN useradd -m -u 1000 user
 WORKDIR /app/backend
 COPY --chown=user backend/ ./
-RUN pip install --no-cache-dir .
+# editable: the engine reads its queries, core ontology, data and templates from this folder
+RUN pip install --no-cache-dir -e . && chown -R user /app/backend
 COPY --from=ui --chown=user /ui/dist /app/frontend/dist
 USER user
-ENV STATIC_DIR=/app/frontend/dist \
+ENV PYTHONPATH=/app/backend \
+    STATIC_DIR=/app/frontend/dist \
     WORKSPACES_DIR=/tmp/playgraph/workspaces \
     PLAYGRAPH_EVENTS=/tmp/playgraph/events.nt \
     PLAYGRAPH_TRUST_PROXY=1 \
